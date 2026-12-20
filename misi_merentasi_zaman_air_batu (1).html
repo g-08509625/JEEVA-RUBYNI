@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi Merentasi Zaman Air Batu - Sejarah Tahun 4</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            ice: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              900: '#0c4a6e',
+            },
+            snow: '#f8fafc',
+            turq: '#14b8a6',
+            softpurple: '#8b5cf6',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 35%, #dbeafe 70%, #ede9fe 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #0c4a6e;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Glassmorphism Cards */
+    .glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
+    }
+
+    /* Button polish */
+    .btn-game {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.38s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e0f2fe; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+
+    /* Print CSS strictly for Digital Certificate */
+    @media print {
+      body * { visibility: hidden !important; }
+      #certificate-print-area, #certificate-print-area * {
+        visibility: visible !important;
+      }
+      #certificate-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 8px double #0284c7 !important;
+      }
+      .no-print, #snow-canvas { display: none !important; }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col min-h-screen">
+
+  <!-- Animated Snow Background -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="app" class="relative z-10 flex flex-col min-h-screen w-full">
+
+    <!-- Persistent Top Progress Bar (Hidden on Welcome/Teacher Screen) -->
+    <header id="top-bar" class="hidden sticky top-0 z-30 glass border-b border-white/80 px-3 sm:px-6 py-2.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <button onclick="goToScreen('map')" class="btn-game bg-ice-500 text-white p-2 rounded-xl shadow hover:bg-ice-600" title="Peta Misi">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          </button>
+          <div class="leading-tight">
+            <div class="font-display font-bold text-sm sm:text-base text-ice-900 flex items-center gap-1.5">
+              <span id="hud-name">Pengembara</span>
+              <span id="hud-class" class="text-xs bg-ice-100 text-ice-700 px-2 py-0.5 rounded-full font-body font-bold">Tahun 4</span>
+            </div>
+            <div class="text-xs font-bold text-softpurple" id="hud-level">Penjelajah Muda</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+          <div class="hidden md:flex flex-col w-36">
+            <div class="flex justify-between text-[11px] font-bold text-ice-700 mb-0.5">
+              <span>Kemajuan</span>
+              <span id="hud-progress-text">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-ice-100 rounded-full overflow-hidden border border-white">
+              <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-ice-500 via-turq to-softpurple transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="bg-white/85 px-3 py-1 rounded-xl border border-ice-200 flex items-center gap-1.5 shadow-sm">
+            <span class="text-base">💎</span>
+            <span id="hud-score" class="font-display font-bold text-ice-900 text-sm sm:text-base">0</span>
+          </div>
+          <div class="bg-white/85 px-3 py-1 rounded-xl border border-amber-200 flex items-center gap-1 shadow-sm">
+            <span class="text-base">⭐</span>
+            <span id="hud-stars" class="font-display font-bold text-amber-600 text-sm sm:text-base">0</span>
+          </div>
+          <button onclick="toggleMute()" id="btn-mute" class="btn-game bg-white/85 p-2 rounded-xl border border-ice-200 text-ice-700 hover:bg-white" title="Bunyi / Bisu">
+            <span id="mute-icon">🔊</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Content Area -->
+    <main id="main-content" class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-6 flex flex-col justify-center">
+      <!-- Views rendered by JS -->
+    </main>
+
+    <!-- Mandatory Footer Credit -->
+    <footer class="no-print relative z-10 mt-auto py-3 px-4 text-center">
+      <div class="inline-block glass px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-ice-900">
+        Dibangunkan oleh Cikgu Jeeva | SK Kompleks Sultan Abu Bakar
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Modal (No alert/confirm) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ice-900/40 backdrop-blur-sm">
+    <div class="glass bg-white/95 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop text-center">
+      <div id="modal-icon" class="text-5xl mb-3">ℹ️</div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-ice-900 mb-2">Makluman</h3>
+      <div id="modal-msg" class="text-ice-700 font-semibold mb-6 leading-relaxed"></div>
+      <div id="modal-actions" class="flex justify-center gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. SOUND EFFECTS (Web Audio API)
+    ===================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, delay = 0, vol = 0.12) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 'triangle', 0.15, 0, 0.15);
+      playTone(659.25, 'triangle', 0.15, 0.08, 0.15);
+      playTone(783.99, 'triangle', 0.25, 0.16, 0.15);
+    }
+    function sfxWrong() {
+      playTone(260, 'sawtooth', 0.18, 0, 0.08);
+      playTone(210, 'sawtooth', 0.28, 0.12, 0.08);
+    }
+    function sfxBadge() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'sine', 0.25, i * 0.09, 0.14));
+    }
+    function sfxClick() {
+      playTone(600, 'sine', 0.06, 0, 0.05);
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('mute-icon').textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) sfxClick();
+    }
+
+    /* =====================================================================
+       2. SNOW ANIMATION CANVAS
+    ===================================================================== */
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3.2 + 1.2,
+        d: Math.random() * 0.7 + 0.35,
+        s: Math.random() * 0.6 - 0.3
+      }));
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += f.s;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+        }
+        ctx.fill();
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /* =====================================================================
+       3. CUSTOM SVG ILLUSTRATIONS
+    ===================================================================== */
+    const SVGs = {
+      mammoth: `
+        <svg viewBox="0 0 180 130" class="w-full h-full">
+          <defs>
+            <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#92400e"/>
+              <stop offset="100%" stop-color="#451a03"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="90" cy="116" rx="68" ry="9" fill="#bae6fd"/>
+          <rect x="46" y="82" width="18" height="32" rx="8" fill="#5c2808"/>
+          <rect x="68" y="84" width="16" height="30" rx="8" fill="#451a03"/>
+          <rect x="98" y="82" width="18" height="32" rx="8" fill="#5c2808"/>
+          <path d="M36 62 C36 28, 86 18, 118 40 C134 52, 134 86, 108 92 L50 92 C34 90, 32 76, 36 62 Z" fill="url(#fur)"/>
+          <circle cx="122" cy="54" r="24" fill="#78350f"/>
+          <path d="M108 32 Q122 14 136 32" fill="#92400e"/>
+          <ellipse cx="104" cy="52" rx="8" ry="12" fill="#5c2808"/>
+          <circle cx="128" cy="48" r="3" fill="#fff"/>
+          <circle cx="129" cy="48" r="1.5" fill="#1e293b"/>
+          <path d="M138 56 C158 58, 160 88, 146 102 C142 106, 134 102, 138 96 C144 86, 144 68, 132 66 Z" fill="#78350f"/>
+          <path d="M130 68 C156 80, 174 68, 172 48 C166 64, 152 70, 132 62 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+          <path d="M124 72 C146 92, 168 86, 170 68 C160 80, 144 80, 126 66 Z" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+        </svg>`,
+      smilodon: `
+        <svg viewBox="0 0 180 130" class="w-full h-full">
+          <ellipse cx="90" cy="116" rx="64" ry="9" fill="#bae6fd"/>
+          <path d="M40 72 Q22 64 26 52" stroke="#d97706" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <rect x="48" y="82" width="15" height="32" rx="7" fill="#b45309"/>
+          <rect x="104" y="82" width="15" height="32" rx="7" fill="#d97706"/>
+          <path d="M40 68 C46 46, 106 44, 126 58 C134 68, 124 90, 104 90 L52 90 C38 88, 36 78, 40 68 Z" fill="#f59e0b"/>
+          <circle cx="128" cy="54" r="20" fill="#f59e0b"/>
+          <circle cx="116" cy="36" r="7" fill="#d97706"/>
+          <circle cx="136" cy="36" r="7" fill="#d97706"/>
+          <ellipse cx="136" cy="60" rx="12" ry="9" fill="#fef3c7"/>
+          <circle cx="132" cy="49" r="2.8" fill="#1e293b"/>
+          <polygon points="142,56 146,56 144,60" fill="#78350f"/>
+          <path d="M134 65 L137 86 L141 65 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <path d="M142 65 L145 84 L148 65 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="66" cy="64" r="3" fill="#b45309"/>
+          <circle cx="82" cy="70" r="3.5" fill="#b45309"/>
+          <circle cx="96" cy="60" r="2.5" fill="#b45309"/>
+        </svg>`,
+      sloth: `
+        <svg viewBox="0 0 180 130" class="w-full h-full">
+          <ellipse cx="90" cy="116" rx="58" ry="8" fill="#bae6fd"/>
+          <ellipse cx="86" cy="76" rx="40" ry="30" fill="#a8a29e"/>
+          <ellipse cx="94" cy="80" rx="26" ry="20" fill="#d6d3d1"/>
+          <rect x="52" y="92" width="16" height="22" rx="7" fill="#78716c"/>
+          <rect x="100" y="92" width="16" height="22" rx="7" fill="#78716c"/>
+          <circle cx="122" cy="48" r="19" fill="#a8a29e"/>
+          <circle cx="126" cy="50" r="14" fill="#f5f5f4"/>
+          <ellipse cx="120" cy="47" rx="5" ry="4" fill="#57534e"/>
+          <ellipse cx="133" cy="47" rx="5" ry="4" fill="#57534e"/>
+          <circle cx="120" cy="47" r="2" fill="#1e293b"/>
+          <circle cx="133" cy="47" r="2" fill="#1e293b"/>
+          <path d="M122 55 Q126 59 130 55" stroke="#44403c" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      glacier: `
+        <svg viewBox="0 0 220 130" class="w-full h-full">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="130" rx="18" fill="url(#skyG)"/>
+          <circle cx="180" cy="30" r="16" fill="#fef08a" opacity="0.9"/>
+          <polygon points="10,110 70,25 130,110" fill="#e0f2fe"/>
+          <polygon points="70,25 100,110 130,110" fill="#7dd3fc"/>
+          <polygon points="85,110 145,18 210,110" fill="#f8fafc"/>
+          <polygon points="145,18 178,110 210,110" fill="#38bdf8"/>
+          <polygon points="70,25 56,48 84,48" fill="#ffffff"/>
+          <polygon points="145,18 128,44 162,44" fill="#ffffff"/>
+          <rect x="0" y="102" width="220" height="28" fill="#0369a1"/>
+          <path d="M18 104 L68 104 L58 118 L12 118 Z" fill="#e0f2fe"/>
+          <path d="M128 104 L195 104 L182 120 L138 120 Z" fill="#f0f9ff"/>
+        </svg>`,
+      frozenEarth: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <circle cx="80" cy="80" r="64" fill="#0284c7"/>
+          <path d="M40 50 Q60 30 90 42 Q110 60 88 78 Q60 86 42 70 Z" fill="#14b8a6" opacity="0.85"/>
+          <path d="M96 86 Q120 80 128 106 Q106 122 86 112 Z" fill="#14b8a6" opacity="0.85"/>
+          <path d="M24 54 Q80 68 136 54 A64 64 0 0 0 24 54 Z" fill="#f8fafc"/>
+          <path d="M28 112 Q80 96 132 112 A64 64 0 0 1 28 112 Z" fill="#f0f9ff"/>
+          <circle cx="58" cy="48" r="14" fill="#ffffff" opacity="0.35"/>
+        </svg>`,
+      sundaShelf: `
+        <svg viewBox="0 0 280 160" class="w-full h-full">
+          <rect width="280" height="160" rx="16" fill="#0284c7"/>
+          <path d="M40 15 Q95 25 140 55 Q190 65 215 95 Q195 135 120 142 Q65 138 35 100 Z" fill="#fde68a" opacity="0.92"/>
+          <path d="M58 22 Q86 38 92 78 Q84 96 74 88 Q68 58 48 40 Z" fill="#14b8a6"/>
+          <path d="M44 76 Q72 98 98 122 Q88 134 62 114 Q36 92 44 76 Z" fill="#14b8a6"/>
+          <path d="M128 66 Q168 62 184 92 Q168 118 136 108 Q118 88 128 66 Z" fill="#14b8a6"/>
+          <path d="M98 130 Q145 128 175 136 Q155 146 106 142 Z" fill="#14b8a6"/>
+          <text x="115" y="54" font-size="10" font-weight="800" fill="#0c4a6e" font-family="Nunito">PENTAS SUNDA</text>
+          <text x="136" y="92" font-size="9" font-weight="700" fill="#ffffff" font-family="Nunito">Borneo</text>
+          <text x="58" y="64" font-size="8" font-weight="700" fill="#ffffff" font-family="Nunito">MYS</text>
+        </svg>`
+    };
+
+    /* =====================================================================
+       4. MISSIONS DATA & INTERACTIVE INFOGRAPHICS (Pleistosen & Holosen sahaja)
+    ===================================================================== */
+    const MISSIONS = [
+      {
+        id: 1,
+        title: "Misi 1: Kenali Zaman Air Batu",
+        shortTitle: "Kenali Zaman Air Batu",
+        badge: "Penjelajah Salji",
+        icon: "❄️",
+        color: "from-sky-400 to-blue-600",
+        noteTitle: "Apa itu Zaman Air Batu?",
+        noteHtml: `
+          <div class="grid md:grid-cols-2 gap-4 items-center">
+            <div class="space-y-3 text-ice-900 font-semibold text-sm sm:text-base">
+              <div class="bg-ice-50 p-3 rounded-2xl border border-ice-200">
+                <span class="font-display font-bold text-ice-700">1. Maksud:</span> Tempoh bumi diliputi ais yang tebal akibat suhu bumi menurun di bawah paras beku.
+              </div>
+              <div class="bg-ice-50 p-3 rounded-2xl border border-ice-200">
+                <span class="font-display font-bold text-ice-700">2. Glasier:</span> Lapisan ais tebal terbentuk di kutub dan kawasan pergunungan tinggi.
+              </div>
+              <div class="bg-ice-50 p-3 rounded-2xl border border-ice-200">
+                <span class="font-display font-bold text-ice-700">3. Hidupan:</span> Dihuni oleh haiwan berbulu tebal seperti <b>Mamot</b>, <b>Harimau Bertaring Tajam</b> dan <b>Sloth Besar</b>.
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white/85 p-3 rounded-2xl text-center shadow-sm">
+                <div class="h-24">${SVGs.frozenEarth}</div>
+                <div class="text-xs font-bold mt-1">Bumi Beku</div>
+              </div>
+              <div class="bg-white/85 p-3 rounded-2xl text-center shadow-sm">
+                <div class="h-24">${SVGs.mammoth}</div>
+                <div class="text-xs font-bold mt-1">Mamot Berbulu</div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 2,
+        title: "Misi 2: Eksplorasi Garis Masa",
+        shortTitle: "Garis Masa",
+        badge: "Penjaga Masa",
+        icon: "⏳",
+        color: "from-violet-400 to-indigo-600",
+        noteTitle: "2 Tahap Garis Masa Zaman Air Batu Akhir",
+        noteHtml: `
+          <p class="text-sm sm:text-base font-semibold text-ice-800 mb-3">Mengikut DSKP Sejarah Tahun 4 KSSR Semakan, terdapat <b>2 tahap utama</b> yang dipelajari dalam Zaman Air Batu Akhir:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-cyan-50 border-2 border-cyan-200 p-4 rounded-2xl text-center shadow-sm">
+              <div class="w-10 h-10 mx-auto mb-2 rounded-full bg-cyan-600 text-white font-display font-bold flex items-center justify-center text-lg">1</div>
+              <h4 class="font-display font-bold text-cyan-900 text-lg">Zaman Pleistosen</h4>
+              <p class="text-xs sm:text-sm font-semibold text-cyan-800 mt-2 leading-relaxed">
+                Suhu bumi <b>sangat sejuk</b> dan hampir keseluruhan bumi dilitupi ais/glasier. Dihuni oleh haiwan berbulu tebal seperti <b>Mamot</b>, <b>Harimau Bertaring Tajam</b> dan <b>Sloth Besar</b>.
+              </p>
+            </div>
+            <div class="bg-teal-50 border-2 border-teal-200 p-4 rounded-2xl text-center shadow-sm">
+              <div class="w-10 h-10 mx-auto mb-2 rounded-full bg-teal-500 text-white font-display font-bold flex items-center justify-center text-lg">2</div>
+              <h4 class="font-display font-bold text-teal-900 text-lg">Zaman Holosen</h4>
+              <p class="text-xs sm:text-sm font-semibold text-teal-800 mt-2 leading-relaxed">
+                Suhu bumi mula <b>meningkat</b>, ais mencair dan paras air laut naik. Terbentuknya tasik, sungai serta kepulauan (perubahan Pentas Sunda). Manusia mula berkembang maju dan menjalankan <b>pertanian</b>.
+              </p>
+            </div>
+          </div>`
+      },
+      {
+        id: 3,
+        title: "Misi 3: Dunia Zaman Air Batu Akhir",
+        shortTitle: "Air Batu Akhir",
+        badge: "Perintis Prasejarah",
+        icon: "🦣",
+        color: "from-teal-400 to-cyan-600",
+        noteTitle: "Ciri-ciri Zaman Air Batu Akhir",
+        noteHtml: `
+          <div class="grid md:grid-cols-2 gap-4 items-center">
+            <ul class="space-y-2.5 text-sm sm:text-base font-semibold text-ice-900">
+              <li class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">🌡️ <b>Suhu Rendah:</b> Permukaan bumi sejuk di bawah paras beku.</li>
+              <li class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">🌊 <b>Paras Air Laut Rendah:</b> Air membeku menyebabkan lautan menjadi cetek dan daratan semakin luas (Pentas Sunda).</li>
+              <li class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">🌿 <b>Tumbuhan:</b> Rumput, pokok renek dan tumbuhan renik tahan sejuk.</li>
+              <li class="bg-teal-50 p-2.5 rounded-xl border border-teal-200">🏕️ <b>Manusia Awal:</b> Hidup berpindah-randah, memburu haiwan dan mengumpul makanan.</li>
+            </ul>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white/85 p-3 rounded-2xl text-center shadow-sm">
+                <div class="h-24">${SVGs.smilodon}</div>
+                <div class="text-xs font-bold mt-1">Harimau Bertaring Tajam</div>
+              </div>
+              <div class="bg-white/85 p-3 rounded-2xl text-center shadow-sm">
+                <div class="h-24">${SVGs.sloth}</div>
+                <div class="text-xs font-bold mt-1">Sloth Besar</div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 4,
+        title: "Misi 4: Misteri Pencairan Ais",
+        shortTitle: "Pencairan Ais",
+        badge: "Ahli Iklim",
+        icon: "🌡️",
+        color: "from-sky-500 to-teal-500",
+        noteTitle: "Simulasi Interaktif: Perubahan Zaman Air Batu Akhir",
+        noteHtml: `
+          <div class="space-y-3">
+            <p class="text-sm sm:text-base font-semibold text-ice-800">Gerakkan <b>pelungsur suhu</b> di bawah untuk melihat bagaimana pencairan ais mengubah bentuk muka bumi!</p>
+            <div class="bg-white/90 p-4 rounded-2xl border border-ice-200">
+              <div class="flex justify-between items-center font-display font-bold text-sm sm:text-base mb-2">
+                <span class="text-sky-700">🥶 Sejuk (-10°C)</span>
+                <span id="sim-temp-label" class="bg-sky-100 text-sky-900 px-3 py-0.5 rounded-full">Suhu: -10°C</span>
+                <span class="text-amber-600">☀️ Panas (+15°C)</span>
+              </div>
+              <input id="ice-slider" type="range" min="0" max="100" value="10" oninput="updateIceSimulation(this.value)" class="w-full accent-sky-600 cursor-pointer" />
+              <div class="relative mt-4 h-36 rounded-2xl overflow-hidden border-2 border-ice-200 bg-gradient-to-b from-sky-400 to-sky-100">
+                <div id="sim-sun" class="absolute top-3 right-6 w-12 h-12 rounded-full bg-amber-300 shadow-lg transition-all duration-300" style="opacity:0.25; transform:scale(0.8)"></div>
+                <div id="sim-glacier" class="absolute bottom-0 left-8 transition-all duration-300" style="width: 150px; height: 110px; background: linear-gradient(135deg, #f8fafc 40%, #bae6fd 100%); clip-path: polygon(50% 0%, 0% 100%, 100% 100%);"></div>
+                <div id="sim-glacier2" class="absolute bottom-0 right-16 transition-all duration-300" style="width: 110px; height: 85px; background: linear-gradient(135deg, #ffffff 40%, #7dd3fc 100%); clip-path: polygon(50% 0%, 0% 100%, 100% 100%);"></div>
+                <div id="sim-sea" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-blue-700 via-sky-500 to-cyan-400 transition-all duration-300 opacity-90" style="height: 18%;"></div>
+                <div id="sim-status" class="absolute top-3 left-3 bg-white/90 px-3 py-1 rounded-xl text-xs sm:text-sm font-bold text-ice-900 shadow">
+                  Glasier tebal & daratan luas. Paras air laut sangat rendah.
+                </div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 5,
+        title: "Misi 5: Perubahan Asia Tenggara",
+        shortTitle: "Asia Tenggara",
+        badge: "Wira Nusantara",
+        icon: "🗺️",
+        color: "from-purple-500 to-sky-600",
+        noteTitle: "Kesan Perubahan di Asia Tenggara",
+        noteHtml: `
+          <div class="grid md:grid-cols-2 gap-4 items-center">
+            <div class="space-y-2.5 text-sm sm:text-base font-semibold text-ice-900">
+              <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200">
+                🌊 <b>Pentas Sunda Tenggelam:</b> Apabila paras air laut naik, kawasan daratan rendah Pentas Sunda dinaiki air.
+              </div>
+              <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200">
+                🏝️ <b>Terbentuknya Laut & Pulau:</b> Terbentuknya <b>Selat Melaka</b>, <b>Laut China Selatan</b>, <b>Laut Jawa</b>, serta kepulauan Malaysia, Indonesia, Filipina & Singapura.
+              </div>
+              <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200">
+                🚶 <b>Pergerakan Manusia:</b> Manusia & haiwan bergerak mencari kawasan baharu yang lebih selamat dan sesuai untuk hidup.
+              </div>
+            </div>
+            <div class="bg-white/90 p-3 rounded-2xl text-center shadow-sm">
+              <div class="h-40">${SVGs.sundaShelf}</div>
+              <div class="text-xs font-bold mt-1 text-ice-800">Ilustrasi Pentas Sunda Sebelum Tenggelam</div>
+            </div>
+          </div>`
+      }
+    ];
+
+    /* =====================================================================
+       5. 60 DISTINCT QUESTIONS (20 per Level: Muda, Mahir, Pakar; 4 per Mission)
+    ===================================================================== */
+    const QUESTIONS = {
+      muda: [
+        { m: 1, type: 'mcq', q: 'Apakah maksud Zaman Air Batu?', svg: 'frozenEarth', options: ['Tempoh bumi diliputi ais yang tebal', 'Tempoh bumi dipenuhi gunung berapi', 'Tempoh bumi tiada air langsung', 'Tempoh bumi dipenuhi bangunan tinggi'], ans: 0, hint: 'Fikirkan tentang perkataan "Air Batu".', exp: 'Zaman Air Batu ialah tempoh apabila suhu bumi turun di bawah paras beku menyebabkan bumi diliputi ais tebal.' },
+        { m: 1, type: 'tf', q: 'Suhu bumi pada Zaman Air Batu adalah sangat panas.', options: ['Betul', 'Salah'], ans: 1, hint: 'Air hanya boleh membeku apabila suhu sejuk.', exp: 'Salah! Suhu bumi pada Zaman Air Batu adalah sangat sejuk di bawah paras beku.' },
+        { m: 1, type: 'match', q: 'Kenal pasti haiwan prasejarah dalam gambar ini.', svg: 'mammoth', options: ['Mamot', 'Singa Moden', 'Zirafah', 'Kuda'], ans: 0, hint: 'Haiwan ini seperti gajah tetapi berbulu tebal dan bergading melengkung.', exp: 'Betul, ini ialah Mamot yang mempunyai bulu tebal untuk menahan cuaca sejuk.' },
+        { m: 1, type: 'mcq', q: 'Di manakah lapisan ais tebal (glasier) banyak terbentuk?', svg: 'glacier', options: ['Kawasan gurun', 'Kawasan kutub dan pergunungan tinggi', 'Di tengah bandar', 'Di dalam gua panas'], ans: 1, hint: 'Kawasan paling sejuk di bumi.', exp: 'Glasier terbentuk di kawasan kutub dan pergunungan tinggi yang sangat sejuk.' },
+        { m: 2, type: 'mcq', q: 'Berapakah bilangan tahap utama dalam garis masa Zaman Air Batu Akhir bagi Sejarah Tahun 4?', options: ['1 tahap', '2 tahap', '3 tahap', '5 tahap'], ans: 1, hint: 'Pleistosen dan Holosen sahaja.', exp: 'Mengikut Sejarah Tahun 4, terdapat 2 tahap utama iaitu Zaman Pleistosen dan Zaman Holosen.' },
+        { m: 2, type: 'tf', q: 'Zaman Pleistosen berlaku lebih awal berbanding Zaman Holosen.', options: ['Betul', 'Salah'], ans: 0, hint: 'Pleistosen ialah tahap pertama ketika bumi membeku.', exp: 'Betul! Zaman Pleistosen berlaku terlebih dahulu diikuti oleh Zaman Holosen.' },
+        { m: 2, type: 'mcq', q: 'Tahap manakah yang berlaku paling akhir sehingga ke hari ini?', options: ['Zaman Pleistosen', 'Zaman Holosen', 'Zaman Glasier', 'Zaman Ais Beku'], ans: 1, hint: 'Bermula dengan huruf H.', exp: 'Zaman Holosen ialah tahap kedua dan terakhir apabila ais mencair dan manusia mula berkembang maju.' },
+        { m: 2, type: 'order', q: 'Susun garis masa Zaman Air Batu Akhir dari awal ke akhir dengan betul.', items: ['Zaman Holosen (ais mencair)', 'Zaman Pleistosen (bumi membeku)'], ansOrder: ['Zaman Pleistosen (bumi membeku)', 'Zaman Holosen (ais mencair)'], hint: 'Mula dengan Pleistosen, diikuti Holosen.', exp: 'Urutan yang tepat ialah: Zaman Pleistosen → Zaman Holosen.' },
+        { m: 3, type: 'mcq', q: 'Bagaimanakah paras air laut pada Zaman Air Batu Akhir?', options: ['Sangat tinggi', 'Sangat rendah', 'Sama seperti sekarang', 'Melimpah ke gunung'], ans: 1, hint: 'Banyak air laut telah membeku menjadi ais.', exp: 'Paras air laut adalah rendah kerana banyak air membeku menjadi glasier di daratan.' },
+        { m: 3, type: 'match', q: 'Namakan haiwan pemangsa bergigi panjang dalam gambar ini.', svg: 'smilodon', options: ['Harimau Bertaring Tajam', 'Kucing Hutan', 'Beruang Madu', 'Rusa'], ans: 0, hint: 'Mempunyai dua taring panjang di hadapan.', exp: 'Ini ialah Harimau Bertaring Tajam (Smilodon) yang hidup pada Zaman Air Batu Akhir.' },
+        { m: 3, type: 'tf', q: 'Manusia awal pada Zaman Air Batu Akhir hidup dengan memburu haiwan dan mengumpul makanan.', options: ['Betul', 'Salah'], ans: 0, hint: 'Pada masa itu belum ada pasar raya atau ladang moden.', exp: 'Betul! Manusia awal memburu binatang dan mengumpul buah-buahan serta tumbuhan liar.' },
+        { m: 3, type: 'mcq', q: 'Apakah jenis tumbuhan yang banyak hidup pada Zaman Air Batu Akhir?', options: ['Pokok kelapa pantai', 'Rumput dan pokok renek', 'Kaktus gurun', 'Teratai tropika'], ans: 1, hint: 'Tumbuhan kecil yang tahan suhu sejuk.', exp: 'Rumput dan pokok renek mudah hidup dalam keadaan iklim yang sejuk.' },
+        { m: 4, type: 'mcq', q: 'Apakah punca utama ais dan glasier mula mencair?', options: ['Suhu bumi meningkat', 'Bumi berhenti berputar', 'Angin kencang', 'Hujan salji lebat'], ans: 0, hint: 'Ais cair apabila terkena haba.', exp: 'Apabila suhu bumi meningkat, lapisan ais dan glasier mula mencair.' },
+        { m: 4, type: 'tf', q: 'Apabila ais mencair, paras air laut akan menurun.', options: ['Betul', 'Salah'], ans: 1, hint: 'Air cair akan mengalir masuk ke dalam laut.', exp: 'Salah! Paras air laut akan meningkat apabila ais di daratan mencair.' },
+        { m: 4, type: 'mcq', q: 'Antara berikut, yang manakah terbentuk akibat pencairan ais?', options: ['Gurun pasir', 'Tasik dan pulau', 'Glasier baharu', 'Salji tebal'], ans: 1, hint: 'Air berkumpul di kawasan rendah dan mengelilingi tanah tinggi.', exp: 'Pencairan ais membentuk banyak tasik, sungai dan memisahkan daratan menjadi pulau.' },
+        { m: 4, type: 'classify', q: 'Kelaskan sama ada ciri ini berlaku SEBELUM atau SELEPAS pencairan ais.', pairs: [{ label: 'Glasier tebal meliputi daratan', cat: 'Sebelum' }, { label: 'Paras air laut meningkat', cat: 'Selepas' }, { label: 'Suhu bumi sangat sejuk', cat: 'Sebelum' }, { label: 'Banyak pulau terbentuk', cat: 'Selepas' }], cats: ['Sebelum', 'Selepas'], hint: 'Fikirkan kesan sejuk (sebelum) berbanding panas (selepas).', exp: 'Sebelum pencairan ais bumi sejuk dan berais. Selepas pencairan, air laut naik dan pulau terbentuk.' },
+        { m: 5, type: 'mcq', q: 'Apakah nama kawasan daratan luas di Asia Tenggara sebelum air laut naik?', svg: 'sundaShelf', options: ['Pentas Sunda', 'Gunung Everest', 'Laut Merah', 'Kutub Utara'], ans: 0, hint: 'Lihat label pada peta di atas.', exp: 'Pentas Sunda ialah kawasan daratan luas yang pernah menghubungkan negara-negara Asia Tenggara.' },
+        { m: 5, type: 'tf', q: 'Selat Melaka terbentuk selepas Pentas Sunda ditenggelami air laut.', options: ['Betul', 'Salah'], ans: 0, hint: 'Selat ialah kawasan laut yang sempit di antara dua daratan.', exp: 'Betul! Kenaikan paras air laut menenggelamkan daratan rendah lalu membentuk Selat Melaka.' },
+        { m: 5, type: 'mcq', q: 'Negara manakah yang terletak di kawasan kepulauan Asia Tenggara?', options: ['Malaysia dan Indonesia', 'Perancis dan Itali', 'Kanada dan Brazil', 'Mesir dan Jordan'], ans: 0, hint: 'Negara kita sendiri!', exp: 'Malaysia, Indonesia, Filipina dan Singapura terletak di rantau Asia Tenggara.' },
+        { m: 5, type: 'mcq', q: 'Apakah kesan pencairan ais terhadap pergerakan manusia di Asia Tenggara?', options: ['Manusia bergerak mencari kawasan selamat', 'Manusia hidup di bawah laut', 'Manusia berhenti berjalan', 'Tiada perubahan berlaku'], ans: 0, hint: 'Apabila daratan tenggelam, manusia perlu berpindah.', exp: 'Manusia awal berpindah ke kawasan tanah tinggi yang selamat daripada kenaikan air laut.' }
+      ],
+      mahir: [
+        { m: 1, type: 'mcq', q: 'Mengapakah haiwan seperti mamot dan sloth besar mempunyai bulu yang tebal?', svg: 'mammoth', options: ['Untuk memanaskan badan dalam suhu sejuk', 'Untuk berenang di laut dalam', 'Untuk terbang tinggi', 'Untuk menyamar di gurun'], ans: 0, hint: 'Fikirkan fungsi baju sejuk.', exp: 'Bulu tebal membantu haiwan prasejarah mengekalkan haba badan dalam cuaca di bawah paras beku.' },
+        { m: 1, type: 'classify', q: 'Kelaskan haiwan berikut kepada Zaman Air Batu atau Haiwan Moden Tropika.', pairs: [{ label: 'Mamot Berbulu', cat: 'Zaman Air Batu' }, { label: 'Harimau Bertaring Tajam', cat: 'Zaman Air Batu' }, { label: 'Kucing Parsi', cat: 'Haiwan Moden' }, { label: 'Sloth Besar', cat: 'Zaman Air Batu' }], cats: ['Zaman Air Batu', 'Haiwan Moden'], hint: 'Haiwan yang telah pupus adalah dari Zaman Air Batu.', exp: 'Mamot, Harimau Bertaring Tajam dan Sloth Besar ialah haiwan utama Zaman Air Batu.' },
+        { m: 1, type: 'tf', q: 'Proses pembekuan air di kutub menyebabkan banyak kawasan daratan terdedah.', options: ['Betul', 'Salah'], ans: 0, hint: 'Air laut yang membeku menjadikan laut cetek.', exp: 'Betul! Apabila air membeku menjadi glasier, paras laut turun dan daratan baharu terdedah.' },
+        { m: 1, type: 'mcq', q: 'Istilah apakah yang merujuk kepada timbunan ais besar yang bergerak perlahan di daratan?', options: ['Glasier', 'Tornado', 'Lava', 'Ombak'], ans: 0, hint: 'Bermula dengan huruf G.', exp: 'Glasier ialah jisim ais besar yang terbentuk daripada salji termampat di kutub atau pergunungan.' },
+        { m: 2, type: 'mcq', q: 'Pada zaman manakah suhu bumi sangat sejuk dan hampir keseluruhan bumi dilitupi ais atau glasier?', options: ['Zaman Pleistosen', 'Zaman Holosen', 'Zaman Moden', 'Zaman Pertanian'], ans: 0, hint: 'Tahap pertama dalam Sejarah Tahun 4.', exp: 'Pada Zaman Pleistosen, suhu bumi sangat sejuk dan glasier meliputi kawasan yang sangat luas.' },
+        { m: 2, type: 'mcq', q: 'Pada zaman manakah ais mencair, paras air laut naik dan manusia mula menjalankan pertanian?', options: ['Zaman Pleistosen', 'Zaman Holosen', 'Zaman Beku', 'Zaman Glasier Awal'], ans: 1, hint: 'Tahap kedua dalam garis masa.', exp: 'Pada Zaman Holosen, suhu meningkat membolehkan manusia hidup lebih selesa dan menjalankan pertanian.' },
+        { m: 2, type: 'order', q: 'Susun peristiwa garis masa mengikut urutan yang betul (awal ke akhir).', items: ['Suhu meningkat, ais mencair & pertanian bermula (Holosen)', 'Suhu sangat sejuk & bumi dilitupi ais (Pleistosen)', 'Paras air laut naik membentuk kepulauan (Holosen)'], ansOrder: ['Suhu sangat sejuk & bumi dilitupi ais (Pleistosen)', 'Suhu meningkat, ais mencair & pertanian bermula (Holosen)', 'Paras air laut naik membentuk kepulauan (Holosen)'], hint: 'Bermula dengan bumi sejuk (Pleistosen) sebelum ais mencair (Holosen).', exp: 'Turutan kronologi yang betul ialah Zaman Pleistosen terlebih dahulu, diikuti pencairan ais dan perkembangan manusia pada Zaman Holosen.' },
+        { m: 2, type: 'tf', q: 'Haiwan seperti Mamot berbulu, Harimau bertaring tajam dan Sloth besar banyak hidup pada Zaman Holosen.', options: ['Betul', 'Salah'], ans: 1, hint: 'Haiwan berbulu tebal hidup ketika suhu sangat sejuk.', exp: 'Salah! Haiwan berbulu tebal tersebut hidup pada Zaman Pleistosen yang sangat sejuk.' },
+        { m: 3, type: 'mcq', q: 'Apakah maksud "daratan luas" yang terbentuk akibat paras air laut rendah pada Zaman Air Batu Akhir?', options: ['Kawasan dasar laut yang cetek terdedah menjadi daratan', 'Awan yang turun ke bumi', 'Hutan tebal di atas bukit', 'Sungai yang kering'], ans: 0, hint: 'Fikirkan tentang Pentas Sunda.', exp: 'Paras air laut yang rendah mendedahkan dasar laut cetek lalu membentuk jambatan darat seperti Pentas Sunda.' },
+        { m: 3, type: 'match', q: 'Padankan haiwan ini dengan ciri utamanya.', svg: 'sloth', options: ['Sloth Besar - pemakan tumbuhan berbadan besar', 'Smilodon - memburu dengan taring tajam', 'Mamot - bergading melengkung', 'Badak Sumbu Berbulu - bertanduk dua'], ans: 0, hint: 'Lihat bentuk muka dan kuku haiwan dalam gambar.', exp: 'Sloth Besar ialah haiwan herbivor (pemakan tumbuhan) bersaiz besar pada Zaman Air Batu Akhir.' },
+        { m: 3, type: 'tf', q: 'Kehidupan manusia awal pada Zaman Air Batu Akhir bersifat tetap di bandar-bandar besar.', options: ['Betul', 'Salah'], ans: 1, hint: 'Mereka memburu dan mengumpul makanan.', exp: 'Salah! Mereka hidup secara nomad (berpindah-randah) mengikut sumber makanan.' },
+        { m: 3, type: 'mcq', q: 'Mengapakah tumbuhan berdaun besar sukar hidup pada Zaman Air Batu Akhir?', options: ['Suhu terlalu sejuk dan tanah membeku', 'Terlalu banyak hujan panas', 'Tiada cahaya bulan', 'Angin tiada langsung'], ans: 0, hint: 'Keadaan iklim sejuk.', exp: 'Iklim sejuk melampau hanya sesuai untuk rumput, pokok renek dan tumbuhan tahan sejuk.' },
+        { m: 4, type: 'mcq', q: 'Apakah kaitan antara peningkatan suhu bumi dengan pengglasieran?', options: ['Pengglasieran tamat dan ais mencair', 'Pengglasieran semakin meluas', 'Salji turun sepanjang tahun', 'Air laut membeku semula'], ans: 0, hint: 'Suhu panas menghentikan pembentukan ais.', exp: 'Peningkatan suhu menamatkan proses pengglasieran dan mempercepat pencairan ais.' },
+        { m: 4, type: 'classify', q: 'Padankan perubahan bumi selepas pencairan ais kepada kategori betul.', pairs: [{ label: 'Pembentukan Tasik Great Lakes', cat: 'Kesan Air' }, { label: 'Suhu bumi lebih sederhana', cat: 'Kesan Iklim' }, { label: 'Paras laut naik & membentuk pulau', cat: 'Kesan Air' }, { label: 'Cuaca sesuai untuk pertanian awal', cat: 'Kesan Iklim' }], cats: ['Kesan Air', 'Kesan Iklim'], hint: 'Asingkan antara air/laut dengan cuaca/suhu.', exp: 'Pencairan ais memberi kesan kepada paras air (tasik/pulau) dan juga iklim bumi.' },
+        { m: 4, type: 'tf', q: 'Pencairan ais menyebabkan wujudnya banyak spesies haiwan baharu kerana iklim menjadi lebih selesa.', options: ['Betul', 'Salah'], ans: 0, hint: 'Cuaca sederhana memudahkan kehidupan.', exp: 'Betul! Perubahan iklim yang lebih stabil membolehkan pelbagai tumbuhan dan haiwan berkembang.' },
+        { m: 4, type: 'mcq', q: 'Manakah antara berikut BUKAN kesan pencairan ais pada Zaman Air Batu Akhir?', options: ['Paras air laut semakin cetek', 'Tasik baharu terbentuk', 'Pulau terpisah dari tanah besar', 'Suhu bumi meningkat'], ans: 0, hint: 'Cari pernyataan yang terbalik.', exp: 'Paras air laut tidak menjadi cetek, sebaliknya meningkat tinggi apabila ais mencair.' },
+        { m: 5, type: 'mcq', q: 'Apabila Pentas Sunda tenggelam, lautan manakah yang terbentuk di antara Semenanjung Malaysia dan Borneo?', svg: 'sundaShelf', options: ['Laut China Selatan', 'Lautan Atlantik', 'Laut Mati', 'Lautan Artik'], ans: 0, hint: 'Terletak di sebelah timur Semenanjung Malaysia.', exp: 'Laut China Selatan memisahkan Semenanjung Malaysia daripada Sabah dan Sarawak di Pulau Borneo.' },
+        { m: 5, type: 'mcq', q: 'Lautan manakah yang terbentuk di antara Pulau Sumatera dan Pulau Jawa?', options: ['Laut Jawa', 'Laut Merah', 'Laut Kaspia', 'Lautan Pasifik Utara'], ans: 0, hint: 'Namanya sama dengan salah sebuah pulau itu.', exp: 'Laut Jawa dan Selat Melaka terbentuk akibat kenaikan paras air laut di Pentas Sunda.' },
+        { m: 5, type: 'tf', q: 'Sebelum pencairan ais, manusia dan haiwan boleh berjalan kaki dari Semenanjung Malaysia ke Borneo.', options: ['Betul', 'Salah'], ans: 0, hint: 'Pentas Sunda merupakan jambatan darat.', exp: 'Betul! Pentas Sunda menghubungkan Semenanjung Malaysia, Sumatera, Jawa dan Borneo sebagai satu daratan.' },
+        { m: 5, type: 'mcq', q: 'Apakah kesan utama tenggelamnya Pentas Sunda kepada haiwan di Asia Tenggara?', options: ['Habitat haiwan terpisah mengikut pulau', 'Semua haiwan boleh terbang', 'Haiwan menjadi ikan', 'Tiada haiwan tinggal di hutan'], ans: 0, hint: 'Air laut menghalang pergerakan haiwan darat.', exp: 'Apabila daratan terpisah menjadi pulau, haiwan turut terasing di habitat pulau masing-masing.' }
+      ],
+      pakar: [
+        { m: 1, type: 'mcq', q: 'Bagaimanakah kita boleh membuktikan bahawa Zaman Air Batu benar-benar pernah berlaku di bumi?', options: ['Melalui penemuan fosil haiwan dan kesan hakisan glasier', 'Melalui lukisan komputer', 'Melalui cerita dongeng semata-mata', 'Melalui ramalan cuaca esok'], ans: 0, hint: 'Ahli sejarah dan sains menggunakan bukti fizikal.', exp: 'Fosil haiwan prasejarah seperti mamot serta bentuk muka bumi bekas glasier menjadi bukti saintifik yang kukuh.' },
+        { m: 1, type: 'mcq', q: 'Jika suhu bumi hari ini turun secara mendadak di bawah 0°C selama ribuan tahun, apakah kemungkinan paling tepat?', options: ['Paras air laut akan menurun kerana pembekuan air', 'Semua tasik akan kering kerana terbakar', 'Pulau-pulau akan terus tenggelam', 'Tumbuhan tropika akan memenuhi kutub'], ans: 0, hint: 'Ulang semula proses Zaman Air Batu.', exp: 'Penurunan suhu drastik akan membekukan air laut menjadi glasier, lalu menurunkan paras air laut.' },
+        { m: 1, type: 'tf', q: 'Pembelajaran sejarah Zaman Air Batu membantu kita menghargai kepentingan menjaga alam sekitar dan kestabilan iklim.', options: ['Betul', 'Salah'], ans: 0, hint: 'KBAT: Kaitan masa lalu dengan masa kini.', exp: 'Betul! Memahami kesan perubahan iklim masa lalu menyedarkan kita untuk memelihara suhu bumi hari ini.' },
+        { m: 1, type: 'mcq', q: 'Mengapakah haiwan bersaiz besar seperti mamot mudah pupus apabila iklim berubah mendadak?', options: ['Sukar menyesuaikan diri dengan suhu panas dan kekurangan makanan', 'Tidak boleh meminum air laut', 'Terlalu takut kepada salji', 'Tidak suka cahaya matahari pagi'], ans: 0, hint: 'Fikirkan faktor adaptasi dan sumber makanan.', exp: 'Perubahan iklim dan pemburuan manusia menyebabkan haiwan besar gagal menyesuaikan diri lalu pupus.' },
+        { m: 2, type: 'mcq', q: 'Mengapakah Zaman Holosen dianggap paling penting untuk perkembangan tamadun manusia?', options: ['Suhu bumi stabil dan sesuai untuk pertanian serta penempatan tetap', 'Bumi kembali membeku sepenuhnya', 'Semua sungai menjadi ais', 'Tiada manusia hidup pada zaman ini'], ans: 0, hint: 'Aktiviti bercucuk tanam perlukan cuaca sederhana.', exp: 'Iklim stabil pada Zaman Holosen membolehkan manusia mula bercucuk tanam, membina penempatan dan berkembang maju.' },
+        { m: 2, type: 'mcq', q: 'Apakah hubungan sebab dan akibat antara Zaman Pleistosen dengan Zaman Holosen?', options: ['Pencairan ais dari Zaman Pleistosen membentuk tasik, sungai dan kepulauan pada Zaman Holosen', 'Zaman Holosen membekukan semula lautan Zaman Pleistosen', 'Zaman Holosen berlaku sebelum Zaman Pleistosen', 'Tiada kaitan antara kedua-dua zaman tersebut'], ans: 0, hint: 'Fikirkan kesan apabila ais dari zaman sejuk mula mencair.', exp: 'Peningkatan suhu selepas Zaman Pleistosen mencairkan glasier lalu menaikkan paras air laut dan membentuk rupa bumi Zaman Holosen.' },
+        { m: 2, type: 'order', q: 'Susun perubahan kehidupan manusia dan bumi mengikut garis masa (lama ke baharu).', items: ['Membina penempatan tetap & menjalankan pertanian (Holosen)', 'Hidup memburu haiwan berbulu tebal dalam cuaca sejuk (Pleistosen)', 'Menyeberangi laut menggunakan perahu apabila kepulauan terbentuk (Holosen)'], ansOrder: ['Hidup memburu haiwan berbulu tebal dalam cuaca sejuk (Pleistosen)', 'Membina penempatan tetap & menjalankan pertanian (Holosen)', 'Menyeberangi laut menggunakan perahu apabila kepulauan terbentuk (Holosen)'], hint: 'Pleistosen (sejuk) → Holosen (pertanian & kepulauan).', exp: 'Kehidupan manusia berkembang daripada memburu dalam cuaca sejuk (Pleistosen) kepada pertanian dan pelayaran di kepulauan (Holosen).' },
+        { m: 2, type: 'tf', q: 'Kajian garis masa Zaman Pleistosen dan Holosen membuktikan bahawa bumi bersifat statik dan tidak pernah berubah.', options: ['Betul', 'Salah'], ans: 1, hint: 'Lihat bagaimana suhu dan daratan berubah antara kedua-dua zaman.', exp: 'Salah! Bumi sentiasa berubah dari segi iklim, paras laut dan bentuk muka bumi.' },
+        { m: 3, type: 'mcq', q: 'Anda seorang pengembara masa yang tiba di Zaman Air Batu Akhir. Peralatan manakah paling penting untuk bertahan hidup?', options: ['Pakaian bulu tebal dan alat membuat api', 'Baju renang dan payung pantai', 'Kipas angin elektrik', 'Kereta lumba'], ans: 0, hint: 'Keperluan asas dalam cuaca bawah paras beku.', exp: 'Pakaian tebal dan api sangat penting untuk memanaskan badan dan memasak makanan.' },
+        { m: 3, type: 'mcq', q: 'Bagaimanakah manusia awal Zaman Air Batu Akhir mampu merentas kawasan daratan yang luas?', options: ['Berjalan kaki melalui jambatan darat ketika paras air laut rendah', 'Menggunakan kapal terbang', 'Menaiki kapal persiaran mewah', 'Menyelam di dasar lautan dalam'], ans: 0, hint: 'Tiada kenderaan moden ketika itu.', exp: 'Paras air laut yang rendah mendedahkan jambatan darat yang membolehkan penghijrahan berjalan kaki.' },
+        { m: 3, type: 'classify', q: 'Analisis pernyataan: Tandakan sama ada ia KELEBIHAN atau CABARAN hidup pada Zaman Air Batu Akhir.', pairs: [{ label: 'Daratan luas memudahkan pergerakan', cat: 'Kelebihan' }, { label: 'Suhu terlalu sejuk membekukan tumbuhan', cat: 'Cabaran' }, { label: 'Banyak haiwan besar untuk sumber buruan', cat: 'Kelebihan' }, { label: 'Sukar mendapatkan sumber air tidak beku', cat: 'Cabaran' }], cats: ['Kelebihan', 'Cabaran'], hint: 'Beza antara kemudahan dengan kesukaran.', exp: 'Memahami kelebihan dan cabaran membantu kita menghargai kebijaksanaan manusia awal menyesuaikan diri.' },
+        { m: 3, type: 'tf', q: 'Penemuan rangka haiwan seperti Harimau Bertaring Tajam membantu pakar sejarah memahami rantaian makanan masa lalu.', options: ['Betul', 'Salah'], ans: 0, hint: 'Taring tajam menunjukkan sifat haiwan karnivor.', exp: 'Betul! Struktur gigi dan tulang memberi petunjuk tentang pemakanan dan ekosistem Zaman Air Batu.' },
+        { m: 4, type: 'mcq', q: 'Mengapakah pemanasan global moden sering dibandingkan dengan berakhirnya Zaman Air Batu?', options: ['Kedua-duanya menyebabkan pencairan ais dan kenaikan paras air laut', 'Kedua-duanya membekukan lautan', 'Kedua-duanya berlaku dalam satu hari', 'Kedua-duanya tidak melibatkan suhu'], ans: 0, hint: 'Fikirkan tentang glasier di kutub hari ini.', exp: 'Peningkatan suhu hari ini turut mencairkan ais kutub dan mengancam kawasan pantai rendah.' },
+        { m: 4, type: 'mcq', q: 'Seorang murid berkata "Tasik yang wujud hari ini hanyalah sisa hujan minggu lepas." Berdasarkan ilmu Sejarah Tahun 4, bagaimanakah anda membetulkannya?', options: ['Sebahagian tasik terbentuk sejak pencairan ais Zaman Air Batu Akhir', 'Tasik memang buatan manusia semata-mata', 'Tasik tiada kaitan dengan glasier', 'Hujan adalah satu-satunya punca semua tasik dunia'], ans: 0, hint: 'Rujuk kesan pencairan glasier.', exp: 'Banyak tasik utama dunia terbentuk apabila ais glasier mencair dan mengisi lekukan daratan.' },
+        { m: 4, type: 'tf', q: 'Aktiviti manusia seperti penebangan hutan dan pencemaran boleh mempercepatkan pencairan ais kutub hari ini.', options: ['Betul', 'Salah'], ans: 0, hint: 'Kaitan dengan pemanasan global.', exp: 'Betul! Gas rumah hijau mempercepat peningkatan suhu global dan pencairan ais.' },
+        { m: 4, type: 'mcq', q: 'Cadangkan tindakan terbaik murid sekolah untuk membantu mengelakkan kenaikan suhu bumi berlebihan.', options: ['Menjimatkan elektrik, menanam pokok dan mengitar semula', 'Membiarkan lampu kelas menyala sepanjang hari', 'Membakar sampah di kawasan terbuka', 'Membazir air bersih'], ans: 0, hint: 'Amalan hijau mesra alam.', exp: 'Amalan lestari seperti jimat tenaga dan kitar semula membantu mengurangkan kesan pemanasan global.' },
+        { m: 5, type: 'mcq', q: 'Mengapakah kepelbagaian haiwan dan tumbuhan di Malaysia serta Indonesia mempunyai banyak persamaan?', svg: 'sundaShelf', options: ['Kerana kedua-dua negara pernah bersambung melalui Pentas Sunda', 'Kerana haiwan menaiki kapal terbang bersama', 'Kerana tiada laut di dunia dahulu', 'Kerana iklim Malaysia sama dengan kutub'], ans: 0, hint: 'Hubungan sejarah geografi.', exp: 'Sebelum Pentas Sunda tenggelam, haiwan dan tumbuhan boleh tersebar merentas daratan yang bersambung itu.' },
+        { m: 5, type: 'mcq', q: 'Jika Pentas Sunda tidak pernah tenggelam, apakah perubahan paling ketara di Asia Tenggara hari ini?', options: ['Selat Melaka dan Laut Jawa tidak wujud sebagai laluan kapal antarabangsa', 'Malaysia akan berada di Eropah', 'Tiada hutan hujan tropika akan tumbuh', 'Gunung Kinabalu akan hilang'], ans: 0, hint: 'Fikirkan fungsi Selat Melaka hari ini.', exp: 'Tanpa kenaikan paras air laut, laluan perkapalan strategik seperti Selat Melaka tidak akan terbentuk.' },
+        { m: 5, type: 'tf', q: 'Terbentuknya pulau-pulau di Asia Tenggara menggalakkan manusia awal mencipta pengangkutan air seperti rakit dan perahu.', options: ['Betul', 'Salah'], ans: 0, hint: 'Bagaimana manusia menyeberang selat dan laut?', exp: 'Betul! Pemisahan daratan mendorong inovasi manusia mencipta perahu untuk berhubung dan berdagang.' },
+        { m: 5, type: 'mcq', q: 'Sebagai rakyat Malaysia, apakah nilai utama yang dapat dipelajari daripada kisah perubahan Asia Tenggara?', options: ['Kebolehan menyesuaikan diri dengan perubahan dan memelihara warisan alam', 'Mengabaikan sejarah negara sendiri', 'Takut untuk belajar ilmu baharu', 'Memusnahkan kawasan pantai dan laut'], ans: 0, hint: 'Pilih nilai murni dan sikap positif.', exp: 'Sejarah mengajar kita supaya bijak beradaptasi dan menghargai keindahan serta kestabilan alam di rantau kita.' }
+      ]
+    };
+
+    /* =====================================================================
+       6. APP STATE & LOCAL STORAGE
+    ===================================================================== */
+    const STORAGE_KEY = 'misi_zaman_air_batu_records_v1';
+    const TEACHER_PW_KEY = 'misi_zaman_air_batu_teacher_pw_v1';
+    let teacherUnlocked = false;
+    let pwVisible = false;
+
+    async function hashPassword(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode('zaman-air-batu-salt|' + str);
+          const digest = await window.crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    function getStoredTeacherHash() {
+      try { return localStorage.getItem(TEACHER_PW_KEY); } catch (e) { return null; }
+    }
+    function setStoredTeacherHash(hash) {
+      try { localStorage.setItem(TEACHER_PW_KEY, hash); } catch (e) {}
+    }
+
+    let state = {
+      screen: 'welcome',
+      name: '',
+      className: '',
+      level: 'muda',
+      score: 0,
+      stars: 0,
+      unlockedMissions: 1,
+      completedMissions: [],
+      missionScores: { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 }, 4: { c: 0, t: 0 }, 5: { c: 0, t: 0 } },
+      currentMissionId: 1,
+      quizQueue: [],
+      quizIndex: 0,
+      wrongInMission: [],
+      isRetryMode: false,
+      answeredCurrent: false,
+      selectedOrder: [],
+      classifyState: {},
+      startTime: null,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      totalWrong: 0
+    };
+
+    function getLevelLabel(lvl) {
+      return lvl === 'muda' ? 'Penjelajah Muda' : lvl === 'mahir' ? 'Penjelajah Mahir' : 'Penjelajah Pakar';
+    }
+
+    function getRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveRecord() {
+      const durationSec = state.startTime ? Math.max(1, Math.round((Date.now() - state.startTime) / 1000)) : 60;
+      const totalQ = Math.max(1, state.totalAnswered);
+      const pct = Math.round((state.totalCorrect / totalQ) * 100);
+      const record = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+        name: state.name,
+        className: state.className,
+        level: getLevelLabel(state.level),
+        totalAnswered: state.totalAnswered,
+        correct: state.totalCorrect,
+        wrong: state.totalWrong,
+        percent: pct,
+        durationSec,
+        missionScores: JSON.parse(JSON.stringify(state.missionScores))
+      };
+      const records = getRecords();
+      records.push(record);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+    }
+
+    /* =====================================================================
+       7. UI HELPERS & MAIN ROUTER
+    ===================================================================== */
+    function showModal(icon, title, msg, actions) {
+      document.getElementById('modal-icon').textContent = icon;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = msg;
+      const actDiv = document.getElementById('modal-actions');
+      actDiv.innerHTML = '';
+      actions.forEach(a => {
+        const btn = document.createElement('button');
+        btn.className = `btn-game px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base shadow ${a.cls || 'bg-ice-500 text-white'}`;
+        btn.textContent = a.label;
+        btn.onclick = () => {
+          document.getElementById('custom-modal').classList.add('hidden');
+          if (a.onClick) a.onClick();
+        };
+        actDiv.appendChild(btn);
+      });
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function updateHUD() {
+      const topBar = document.getElementById('top-bar');
+      if (state.screen === 'welcome' || state.screen === 'teacher') {
+        topBar.classList.add('hidden');
+        return;
+      }
+      topBar.classList.remove('hidden');
+      document.getElementById('hud-name').textContent = state.name || 'Pengembara';
+      document.getElementById('hud-class').textContent = state.className || 'Tahun 4';
+      document.getElementById('hud-level').textContent = getLevelLabel(state.level);
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('hud-stars').textContent = state.stars;
+      const pct = Math.round((state.completedMissions.length / 5) * 100);
+      document.getElementById('hud-progress-text').textContent = `${pct}%`;
+      document.getElementById('hud-progress-bar').style.width = `${pct}%`;
+    }
+
+    function goToScreen(scr) {
+      sfxClick();
+      if (scr === 'teacher' && !teacherUnlocked) {
+        openTeacherAuthModal('auto');
+        return;
+      }
+      state.screen = scr;
+      updateHUD();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const el = document.getElementById('main-content');
+      if (!el) return;
+      if (state.screen === 'welcome') renderWelcome(el);
+      else if (state.screen === 'map') renderMap(el);
+      else if (state.screen === 'note') renderNote(el);
+      else if (state.screen === 'quiz') renderQuiz(el);
+      else if (state.screen === 'missionResult') renderMissionResult(el);
+      else if (state.screen === 'certificate') renderCertificate(el);
+      else if (state.screen === 'teacher') renderTeacherDashboard(el);
+    }
+
+    /* =====================================================================
+       8. TEACHER AUTH MODAL (Password / PIN Lock)
+    ===================================================================== */
+    window.openTeacherAuthModal = function (mode = 'auto') {
+      const existing = getStoredTeacherHash();
+      const actualMode = mode === 'change' ? 'change' : (existing ? 'login' : 'setup');
+      pwVisible = false;
+
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-icon').textContent = actualMode === 'setup' ? '🛡️' : actualMode === 'change' ? '🔑' : '🔒';
+      document.getElementById('modal-title').textContent =
+        actualMode === 'setup' ? 'Tetapan Kata Laluan Guru Kali Pertama' :
+        actualMode === 'change' ? 'Tukar Kata Laluan Guru' :
+        'Masukkan Kata Laluan / PIN Guru';
+
+      const msgEl = document.getElementById('modal-msg');
+      msgEl.innerHTML = `
+        <p class="text-xs sm:text-sm text-ice-700 font-semibold mb-4">
+          ${actualMode === 'setup'
+            ? 'Ini kali pertama anda membuka Dashboard Guru pada peranti ini. Sila cipta Kata Laluan / PIN peribadi anda sendiri untuk melindungi rekod murid.'
+            : actualMode === 'change'
+              ? 'Masukkan kata laluan semasa dan kata laluan baharu anda.'
+              : 'Kawasan terhad untuk guru sahaja. Masukkan Kata Laluan / PIN peribadi anda untuk meneruskan.'}
+        </p>
+        <div id="teacher-auth-wrap" class="space-y-3 text-left">
+          ${actualMode === 'change' ? `
+            <div>
+              <label class="block text-xs font-extrabold text-ice-800 mb-1">Kata Laluan Semasa</label>
+              <input id="pw-current" type="password" placeholder="Masukkan kata laluan semasa"
+                class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-ice-200 focus:border-ice-500 focus:outline-none font-bold text-ice-900" />
+            </div>` : ''}
+          <div>
+            <label class="block text-xs font-extrabold text-ice-800 mb-1">
+              ${actualMode === 'login' ? 'Kata Laluan / PIN Guru' : 'Kata Laluan Baharu (min. 4 aksara)'}
+            </label>
+            <div class="relative">
+              <input id="pw-main" type="password" placeholder="${actualMode === 'login' ? 'Masukkan Kata Laluan / PIN Guru' : 'Cipta Kata Laluan / PIN peribadi'}"
+                class="w-full px-4 py-2.5 pr-12 rounded-2xl bg-white border-2 border-ice-200 focus:border-ice-500 focus:outline-none font-bold text-ice-900"
+                onkeydown="if(event.key==='Enter') submitTeacherAuth('${actualMode}')" />
+              <button type="button" onclick="toggleTeacherPwVisibility()" id="btn-toggle-pw"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-ice-700 hover:text-ice-900 text-lg px-1" title="Tunjuk / Sembunyi">👁️</button>
+            </div>
+          </div>
+          ${actualMode !== 'login' ? `
+            <div>
+              <label class="block text-xs font-extrabold text-ice-800 mb-1">Sahkan Kata Laluan</label>
+              <input id="pw-confirm" type="password" placeholder="Taip semula kata laluan baharu"
+                class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-ice-200 focus:border-ice-500 focus:outline-none font-bold text-ice-900"
+                onkeydown="if(event.key==='Enter') submitTeacherAuth('${actualMode}')" />
+            </div>` : ''}
+          <div id="pw-error" class="hidden text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl text-center"></div>
+        </div>`;
+
+      const actDiv = document.getElementById('modal-actions');
+      actDiv.innerHTML = '';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = 'btn-game px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-slate-200 text-slate-700';
+      cancelBtn.textContent = 'Batal';
+      cancelBtn.onclick = () => modal.classList.add('hidden');
+
+      const okBtn = document.createElement('button');
+      okBtn.className = 'btn-game px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base shadow bg-gradient-to-r from-sky-500 to-teal-500 text-white';
+      okBtn.textContent = actualMode === 'setup' ? 'Simpan & Buka' : actualMode === 'change' ? 'Simpan Baharu' : 'Buka Dashboard';
+      okBtn.onclick = () => submitTeacherAuth(actualMode);
+
+      actDiv.appendChild(cancelBtn);
+      actDiv.appendChild(okBtn);
+      modal.classList.remove('hidden');
+      setTimeout(() => document.getElementById(actualMode === 'change' ? 'pw-current' : 'pw-main')?.focus(), 80);
+    };
+
+    window.toggleTeacherPwVisibility = function () {
+      pwVisible = !pwVisible;
+      const t = pwVisible ? 'text' : 'password';
+      ['pw-current', 'pw-main', 'pw-confirm'].forEach(id => {
+        const inp = document.getElementById(id);
+        if (inp) inp.type = t;
+      });
+      const btn = document.getElementById('btn-toggle-pw');
+      if (btn) btn.textContent = pwVisible ? '🙈' : '👁️';
+    };
+
+    function showAuthError(text) {
+      sfxWrong();
+      const err = document.getElementById('pw-error');
+      const wrap = document.getElementById('teacher-auth-wrap');
+      if (err) { err.textContent = text; err.classList.remove('hidden'); }
+      if (wrap) {
+        wrap.classList.remove('animate-shake');
+        void wrap.offsetWidth;
+        wrap.classList.add('animate-shake');
+      }
+    }
+
+    window.submitTeacherAuth = async function (mode) {
+      const mainVal = (document.getElementById('pw-main')?.value || '').trim();
+      if (mode === 'login') {
+        if (!mainVal) return showAuthError('Sila masukkan kata laluan atau PIN guru.');
+        const inputHash = await hashPassword(mainVal);
+        if (inputHash === getStoredTeacherHash()) {
+          sfxCorrect();
+          teacherUnlocked = true;
+          document.getElementById('custom-modal').classList.add('hidden');
+          state.screen = 'teacher';
+          updateHUD();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          showAuthError('Kata laluan salah! Sila cuba lagi.');
+        }
+      } else if (mode === 'setup') {
+        const confVal = (document.getElementById('pw-confirm')?.value || '').trim();
+        if (mainVal.length < 4) return showAuthError('Kata laluan mestilah sekurang-kurangnya 4 aksara.');
+        if (mainVal !== confVal) return showAuthError('Pengesahan kata laluan tidak sepadan.');
+        setStoredTeacherHash(await hashPassword(mainVal));
+        sfxBadge();
+        teacherUnlocked = true;
+        document.getElementById('custom-modal').classList.add('hidden');
+        state.screen = 'teacher';
+        updateHUD();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (mode === 'change') {
+        const currVal = (document.getElementById('pw-current')?.value || '').trim();
+        const confVal = (document.getElementById('pw-confirm')?.value || '').trim();
+        if (!currVal) return showAuthError('Sila masukkan kata laluan semasa.');
+        if ((await hashPassword(currVal)) !== getStoredTeacherHash()) {
+          return showAuthError('Kata laluan semasa tidak betul!');
+        }
+        if (mainVal.length < 4) return showAuthError('Kata laluan baharu mestilah sekurang-kurangnya 4 aksara.');
+        if (mainVal !== confVal) return showAuthError('Pengesahan kata laluan baharu tidak sepadan.');
+        setStoredTeacherHash(await hashPassword(mainVal));
+        sfxCorrect();
+        document.getElementById('custom-modal').classList.add('hidden');
+        showModal('✅', 'Berjaya Ditukar', 'Kata laluan / PIN guru telah dikemas kini.', [{ label: 'Baiklah' }]);
+      }
+    };
+
+    window.lockTeacherDashboard = function () {
+      sfxClick();
+      teacherUnlocked = false;
+      state.screen = 'welcome';
+      updateHUD();
+      render();
+    };
+
+    /* =====================================================================
+       9. VIEWS: WELCOME, MAP, NOTE
+    ===================================================================== */
+    function renderWelcome(el) {
+      el.innerHTML = `
+        <div class="animate-pop max-w-4xl mx-auto w-full">
+          <div class="glass rounded-[2.2rem] p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="inline-block bg-sky-100 text-sky-800 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold mb-3 border border-sky-200">
+              Sejarah Tahun 4 • KSSR Semakan
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-ice-900 leading-tight drop-shadow-sm">
+              MISI MERENTASI<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-teal-500 to-violet-600">ZAMAN AIR BATU</span>
+            </h1>
+            <p class="text-ice-700 font-semibold text-sm sm:text-base mt-2 max-w-2xl mx-auto">
+              Jadilah pengembara masa! Terokai <b>Zaman Pleistosen</b> dan <b>Zaman Holosen</b> melalui 5 misi interaktif.
+            </p>
+
+            <!-- Hero SVG Row -->
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-5">
+              <div class="bg-white/70 rounded-2xl p-2 h-24 animate-float">${SVGs.frozenEarth}</div>
+              <div class="bg-white/70 rounded-2xl p-2 h-24 animate-float" style="animation-delay:0.4s">${SVGs.mammoth}</div>
+              <div class="bg-white/70 rounded-2xl p-2 h-24 animate-float" style="animation-delay:0.8s">${SVGs.glacier}</div>
+            </div>
+
+            <!-- Student Form -->
+            <div class="grid sm:grid-cols-2 gap-3 max-w-lg mx-auto text-left mb-5">
+              <div>
+                <label class="block text-xs font-extrabold text-ice-800 mb-1">Nama Murid</label>
+                <input id="inp-name" type="text" value="${state.name}" placeholder="Contoh: Ahmad Daniel"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border-2 border-ice-200 focus:border-ice-500 focus:outline-none font-bold text-ice-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-ice-800 mb-1">Kelas</label>
+                <input id="inp-class" type="text" value="${state.className}" placeholder="Contoh: 4 Bestari"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border-2 border-ice-200 focus:border-ice-500 focus:outline-none font-bold text-ice-900" />
+              </div>
+            </div>
+
+            <!-- Level Selection -->
+            <div class="max-w-2xl mx-auto mb-6">
+              <div class="text-xs font-extrabold text-ice-800 uppercase mb-2">Pilih Tahap Kesukaran</div>
+              <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                ${[
+                  { id: 'muda', icon: '🧊', title: 'Penjelajah Muda', desc: 'Asas + Petunjuk' },
+                  { id: 'mahir', icon: '🧭', title: 'Penjelajah Mahir', desc: 'Pemahaman & Padanan' },
+                  { id: 'pakar', icon: '👑', title: 'Penjelajah Pakar', desc: 'Analisis & KBAT' }
+                ].map(l => `
+                  <button onclick="selectLevel('${l.id}')" class="btn-game p-3 rounded-2xl border-2 text-center ${state.level === l.id ? 'bg-ice-500 text-white border-ice-600 shadow-lg' : 'bg-white/80 text-ice-900 border-ice-200'}">
+                    <div class="text-2xl mb-1">${l.icon}</div>
+                    <div class="font-display font-bold text-xs sm:text-sm leading-tight">${l.title}</div>
+                    <div class="text-[10px] sm:text-xs font-bold opacity-85 mt-0.5">${l.desc}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="startGame()" class="btn-game bg-gradient-to-r from-sky-500 to-teal-500 text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl shadow-lg shadow-sky-500/30">
+                🚀 Mula Pengembaraan
+              </button>
+              <button onclick="openTeacherAuthModal('auto')" class="btn-game bg-white/90 text-ice-900 border-2 border-ice-200 font-display font-bold text-base px-6 py-3.5 rounded-2xl shadow-sm hover:bg-white">
+                🔒 Dashboard Guru
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    window.selectLevel = function (lvl) {
+      state.name = document.getElementById('inp-name')?.value || state.name;
+      state.className = document.getElementById('inp-class')?.value || state.className;
+      state.level = lvl;
+      sfxClick();
+      render();
+    };
+
+    window.startGame = function () {
+      const nameVal = document.getElementById('inp-name')?.value.trim();
+      const classVal = document.getElementById('inp-class')?.value.trim();
+      if (!nameVal || !classVal) {
+        showModal('📝', 'Lengkapkan Maklumat', 'Sila masukkan Nama Murid dan Kelas anda sebelum memulakan pengembaraan!', [{ label: 'Baiklah' }]);
+        return;
+      }
+      initAudio();
+      sfxBadge();
+      state.name = nameVal;
+      state.className = classVal;
+      state.score = 0;
+      state.stars = 0;
+      state.unlockedMissions = 1;
+      state.completedMissions = [];
+      state.missionScores = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 }, 4: { c: 0, t: 0 }, 5: { c: 0, t: 0 } };
+      state.startTime = Date.now();
+      state.totalAnswered = 0;
+      state.totalCorrect = 0;
+      state.totalWrong = 0;
+      goToScreen('map');
+    };
+
+    function renderMap(el) {
+      const allDone = state.completedMissions.length === 5;
+      el.innerHTML = `
+        <div class="animate-pop space-y-6">
+          <div class="text-center">
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ice-900">Peta Perjalanan Zaman Air Batu</h2>
+            <p class="text-ice-700 font-semibold mt-1">Pilih misi yang aktif untuk membaca nota ringkas dan menjawab cabaran.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            ${MISSIONS.map(m => {
+              const isDone = state.completedMissions.includes(m.id);
+              const isUnlocked = m.id <= state.unlockedMissions;
+              return `
+                <button ${isUnlocked ? `onclick="openMissionNote(${m.id})"` : 'disabled'}
+                  class="glass rounded-3xl p-5 text-center flex flex-col items-center justify-between min-h-[210px] transition-all relative ${isUnlocked ? 'btn-game cursor-pointer hover:border-ice-500' : 'opacity-60 grayscale cursor-not-allowed'}">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${m.color} text-white text-3xl flex items-center justify-center shadow-md mb-3">
+                    ${isUnlocked ? m.icon : '🔒'}
+                  </div>
+                  <div class="font-display font-bold text-ice-900 text-base leading-snug">${m.title}</div>
+                  <div class="mt-3">
+                    ${isDone
+                      ? `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-extrabold">🏅 ${m.badge}</span>`
+                      : isUnlocked
+                        ? `<span class="inline-block bg-ice-500 text-white px-4 py-1 rounded-full text-xs font-extrabold">MULA</span>`
+                        : `<span class="inline-block bg-slate-200 text-slate-600 px-3 py-1 rounded-full text-xs font-extrabold">TERKUNCI</span>`
+                    }
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            ${allDone ? `
+              <button onclick="goToScreen('certificate')" class="btn-game bg-gradient-to-r from-amber-400 to-orange-500 text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl shadow-lg">
+                🎓 Lihat Sijil Digital Saya
+              </button>` : ''}
+            <button onclick="confirmBackHome()" class="btn-game bg-white/85 text-ice-800 border border-ice-200 font-bold px-5 py-2.5 rounded-2xl text-sm">
+              ← Skrin Utama
+            </button>
+          </div>
+        </div>`;
+    }
+
+    window.confirmBackHome = function () {
+      showModal('🏠', 'Kembali ke Skrin Utama?', 'Kemajuan semasa sesi ini tidak akan disimpan jika anda belum menamatkan semua 5 misi.', [
+        { label: 'Batal', cls: 'bg-slate-200 text-slate-700' },
+        { label: 'Ya, Kembali', cls: 'bg-ice-500 text-white', onClick: () => goToScreen('welcome') }
+      ]);
+    };
+
+    window.openMissionNote = function (mId) {
+      state.currentMissionId = mId;
+      goToScreen('note');
+    };
+
+    function renderNote(el) {
+      const m = MISSIONS.find(x => x.id === state.currentMissionId);
+      el.innerHTML = `
+        <div class="animate-pop max-w-4xl mx-auto w-full">
+          <div class="glass rounded-[2rem] p-5 sm:p-8">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${m.color} text-white text-2xl flex items-center justify-center shadow">${m.icon}</div>
+                <div>
+                  <div class="text-xs font-extrabold uppercase text-softpurple">Nota Infografik</div>
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-ice-900">${m.noteTitle}</h2>
+                </div>
+              </div>
+              <button onclick="goToScreen('map')" class="text-sm font-bold text-ice-700 bg-ice-100 px-3 py-1.5 rounded-xl">← Peta</button>
+            </div>
+
+            <div class="my-4">${m.noteHtml}</div>
+
+            <div class="flex justify-center pt-3">
+              <button onclick="startMissionQuiz(${m.id})" class="btn-game bg-gradient-to-r from-sky-500 to-teal-500 text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl shadow-lg">
+                ✨ Mula Cabaran ${m.shortTitle} →
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    window.updateIceSimulation = function (val) {
+      const v = Number(val);
+      const temp = Math.round(-10 + (v / 100) * 25);
+      const label = document.getElementById('sim-temp-label');
+      const sun = document.getElementById('sim-sun');
+      const g1 = document.getElementById('sim-glacier');
+      const g2 = document.getElementById('sim-glacier2');
+      const sea = document.getElementById('sim-sea');
+      const status = document.getElementById('sim-status');
+      if (!label || !sea) return;
+
+      label.textContent = `Suhu: ${temp > 0 ? '+' : ''}${temp}°C`;
+      sun.style.opacity = (0.2 + (v / 100) * 0.8).toFixed(2);
+      sun.style.transform = `scale(${0.8 + (v / 100) * 0.4})`;
+      g1.style.height = `${Math.max(18, 110 - v * 0.9)}px`;
+      g2.style.height = `${Math.max(12, 85 - v * 0.72)}px`;
+      sea.style.height = `${Math.min(72, 18 + v * 0.52)}%`;
+
+      if (v < 30) status.textContent = 'Glasier tebal & daratan luas. Paras air laut sangat rendah.';
+      else if (v < 70) status.textContent = 'Suhu meningkat! Ais mula mencair & air laut semakin naik.';
+      else status.textContent = 'Ais hampir cair sepenuhnya! Banyak pulau & tasik terbentuk.';
+    };
+
+    /* =====================================================================
+       10. QUIZ ENGINE
+    ===================================================================== */
+    window.startMissionQuiz = function (mId) {
+      state.currentMissionId = mId;
+      state.isRetryMode = false;
+      state.wrongInMission = [];
+      state.quizQueue = QUESTIONS[state.level].filter(q => q.m === mId);
+      state.quizIndex = 0;
+      prepareQuestionState();
+      goToScreen('quiz');
+    };
+
+    window.startRetryWrong = function () {
+      state.isRetryMode = true;
+      state.quizQueue = [...state.wrongInMission];
+      state.wrongInMission = [];
+      state.quizIndex = 0;
+      prepareQuestionState();
+      goToScreen('quiz');
+    };
+
+    function prepareQuestionState() {
+      state.answeredCurrent = false;
+      const q = state.quizQueue[state.quizIndex];
+      if (!q) return;
+      if (q.type === 'order') state.selectedOrder = [...q.items];
+      if (q.type === 'classify') state.classifyState = {};
+    }
+
+    function renderQuiz(el) {
+      const m = MISSIONS.find(x => x.id === state.currentMissionId);
+      const q = state.quizQueue[state.quizIndex];
+      const total = state.quizQueue.length;
+
+      let interactiveHtml = '';
+      if (q.type === 'mcq' || q.type === 'tf' || q.type === 'match') {
+        interactiveHtml = `
+          <div class="grid ${q.type === 'tf' ? 'grid-cols-2' : 'sm:grid-cols-2'} gap-3 mt-4">
+            ${q.options.map((opt, idx) => `
+              <button id="opt-${idx}" onclick="submitMCQ(${idx})" ${state.answeredCurrent ? 'disabled' : ''}
+                class="btn-game text-left p-4 rounded-2xl bg-white/95 border-2 border-ice-200 font-bold text-ice-900 text-sm sm:text-base shadow-sm hover:border-ice-500">
+                <span class="inline-flex w-7 h-7 rounded-lg bg-ice-100 text-ice-700 font-display items-center justify-center mr-2 text-sm">${['A','B','C','D'][idx]}</span>
+                ${opt}
+              </button>
+            `).join('')}
+          </div>`;
+      } else if (q.type === 'order') {
+        interactiveHtml = `
+          <div class="mt-4 space-y-2.5">
+            <p class="text-xs font-bold text-ice-700">Gunakan butang ⬆️ / ⬇️ untuk menyusun mengikut urutan yang betul:</p>
+            ${state.selectedOrder.map((item, idx) => `
+              <div class="flex items-center justify-between gap-2 bg-white/95 border-2 border-ice-200 p-3 rounded-2xl shadow-sm">
+                <div class="flex items-center gap-3 font-bold text-ice-900 text-sm sm:text-base">
+                  <span class="w-7 h-7 rounded-full bg-softpurple text-white font-display flex items-center justify-center text-sm">${idx + 1}</span>
+                  <span>${item}</span>
+                </div>
+                <div class="flex gap-1">
+                  <button onclick="moveOrderItem(${idx}, -1)" ${idx === 0 || state.answeredCurrent ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-ice-100 hover:bg-ice-200 disabled:opacity-30">⬆️</button>
+                  <button onclick="moveOrderItem(${idx}, 1)" ${idx === state.selectedOrder.length - 1 || state.answeredCurrent ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-ice-100 hover:bg-ice-200 disabled:opacity-30">⬇️</button>
+                </div>
+              </div>
+            `).join('')}
+            ${!state.answeredCurrent ? `
+              <div class="text-center pt-2">
+                <button onclick="submitOrder()" class="btn-game bg-softpurple text-white font-display font-bold px-6 py-2.5 rounded-2xl shadow">✅ Semak Urutan</button>
+              </div>` : ''}
+          </div>`;
+      } else if (q.type === 'classify') {
+        interactiveHtml = `
+          <div class="mt-4 space-y-3">
+            <p class="text-xs font-bold text-ice-700">Pilih kategori yang betul bagi setiap pernyataan:</p>
+            ${q.pairs.map((p, idx) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-white/95 border-2 border-ice-200 p-3 rounded-2xl">
+                <span class="font-bold text-ice-900 text-sm sm:text-base">${p.label}</span>
+                <div class="flex gap-2">
+                  ${q.cats.map(cat => `
+                    <button onclick="setClassify(${idx}, '${cat}')" ${state.answeredCurrent ? 'disabled' : ''}
+                      class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${state.classifyState[idx] === cat ? 'bg-ice-500 text-white border-ice-600' : 'bg-ice-50 text-ice-700 border-ice-200'}">
+                      ${cat}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+            ${!state.answeredCurrent ? `
+              <div class="text-center pt-2">
+                <button onclick="submitClassify()" class="btn-game bg-teal-500 text-white font-display font-bold px-6 py-2.5 rounded-2xl shadow">✅ Semak Pengelasan</button>
+              </div>` : ''}
+          </div>`;
+      }
+
+      el.innerHTML = `
+        <div class="animate-pop max-w-3xl mx-auto w-full">
+          <div class="glass rounded-[2rem] p-5 sm:p-8">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs sm:text-sm font-extrabold text-ice-700 bg-ice-100 px-3 py-1 rounded-full">${m.icon} ${m.shortTitle} ${state.isRetryMode ? '(Ulang)' : ''}</span>
+              <span class="font-display font-bold text-ice-900">Soalan ${state.quizIndex + 1} / ${total}</span>
+            </div>
+
+            <div class="w-full h-2 bg-ice-100 rounded-full overflow-hidden mb-5">
+              <div class="h-full bg-gradient-to-r from-sky-500 to-teal-400 transition-all" style="width: ${((state.quizIndex + 1) / total) * 100}%"></div>
+            </div>
+
+            ${q.svg && SVGs[q.svg] ? `<div class="h-32 sm:h-40 max-w-xs mx-auto mb-4 bg-white/70 rounded-2xl p-2">${SVGs[q.svg]}</div>` : ''}
+
+            <h3 class="font-display text-lg sm:text-2xl font-bold text-ice-900 leading-snug">${q.q}</h3>
+
+            ${interactiveHtml}
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="showHint()" class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-100 border border-amber-200 px-4 py-2 rounded-xl hover:bg-amber-200">
+                💡 Petunjuk
+              </button>
+            </div>
+            <div id="feedback-box" class="hidden mt-4 p-4 rounded-2xl font-semibold text-sm sm:text-base"></div>
+          </div>
+        </div>`;
+    }
+
+    window.showHint = function () {
+      const q = state.quizQueue[state.quizIndex];
+      sfxClick();
+      showModal('💡', 'Petunjuk', q.hint, [{ label: 'Terima Kasih' }]);
+    };
+
+    window.moveOrderItem = function (idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= state.selectedOrder.length) return;
+      [state.selectedOrder[idx], state.selectedOrder[next]] = [state.selectedOrder[next], state.selectedOrder[idx]];
+      sfxClick();
+      render();
+    };
+
+    window.setClassify = function (idx, cat) {
+      state.classifyState[idx] = cat;
+      sfxClick();
+      render();
+    };
+
+    function handleAnswerResult(isCorrect, q) {
+      state.answeredCurrent = true;
+      if (!state.isRetryMode) {
+        state.totalAnswered++;
+        state.missionScores[q.m].t++;
+        if (isCorrect) {
+          state.totalCorrect++;
+          state.missionScores[q.m].c++;
+          state.score += state.level === 'pakar' ? 20 : state.level === 'mahir' ? 15 : 10;
+          state.stars += 1;
+        } else {
+          state.totalWrong++;
+          state.wrongInMission.push(q);
+        }
+      } else {
+        if (isCorrect) state.score += 5;
+        else state.wrongInMission.push(q);
+      }
+
+      if (isCorrect) sfxCorrect();
+      else sfxWrong();
+
+      updateHUD();
+      const box = document.getElementById('feedback-box');
+      box.className = `mt-4 p-4 rounded-2xl border-2 animate-pop ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+      box.innerHTML = `
+        <div class="font-display font-bold text-base mb-1">${isCorrect ? '🎉 Syabas! Jawapan Betul!' : '😅 Kurang Tepat, Jom Belajar!'}</div>
+        <p class="text-sm font-semibold mb-3">${q.exp}</p>
+        <button onclick="nextQuestion()" class="btn-game bg-ice-600 text-white font-display font-bold px-5 py-2 rounded-xl text-sm shadow">
+          ${state.quizIndex + 1 < state.quizQueue.length ? 'Soalan Seterusnya →' : 'Lihat Keputusan Misi →'}
+        </button>`;
+    }
+
+    window.submitMCQ = function (idx) {
+      if (state.answeredCurrent) return;
+      const q = state.quizQueue[state.quizIndex];
+      const ok = idx === q.ans;
+      const btn = document.getElementById(`opt-${idx}`);
+      if (btn) btn.classList.add(ok ? 'bg-emerald-100' : 'bg-rose-100', ok ? 'border-emerald-500' : 'border-rose-500');
+      if (!ok) {
+        const correctBtn = document.getElementById(`opt-${q.ans}`);
+        if (correctBtn) correctBtn.classList.add('bg-emerald-100', 'border-emerald-500');
+      }
+      handleAnswerResult(ok, q);
+    };
+
+    window.submitOrder = function () {
+      const q = state.quizQueue[state.quizIndex];
+      const ok = JSON.stringify(state.selectedOrder) === JSON.stringify(q.ansOrder);
+      handleAnswerResult(ok, q);
+    };
+
+    window.submitClassify = function () {
+      const q = state.quizQueue[state.quizIndex];
+      if (Object.keys(state.classifyState).length < q.pairs.length) {
+        showModal('⚠️', 'Belum Lengkap', 'Sila pilih kategori bagi semua pernyataan terlebih dahulu.', [{ label: 'Baiklah' }]);
+        return;
+      }
+      const ok = q.pairs.every((p, idx) => state.classifyState[idx] === p.cat);
+      handleAnswerResult(ok, q);
+    };
+
+    window.nextQuestion = function () {
+      if (state.quizIndex + 1 < state.quizQueue.length) {
+        state.quizIndex++;
+        prepareQuestionState();
+        render();
+      } else {
+        finishMission();
+      }
+    };
+
+    function finishMission() {
+      const mId = state.currentMissionId;
+      if (!state.completedMissions.includes(mId)) {
+        state.completedMissions.push(mId);
+        if (mId < 5) state.unlockedMissions = Math.max(state.unlockedMissions, mId + 1);
+      }
+      sfxBadge();
+      if (state.completedMissions.length === 5 && state.wrongInMission.length === 0) {
+        saveRecord();
+      }
+      goToScreen('missionResult');
+    }
+
+    function renderMissionResult(el) {
+      const m = MISSIONS.find(x => x.id === state.currentMissionId);
+      const ms = state.missionScores[m.id];
+      const pct = ms.t > 0 ? Math.round((ms.c / ms.t) * 100) : 100;
+      const allDone = state.completedMissions.length === 5;
+
+      el.innerHTML = `
+        <div class="animate-pop max-w-xl mx-auto w-full text-center">
+          <div class="glass rounded-[2rem] p-8">
+            <div class="text-6xl mb-2 animate-float">🏅</div>
+            <div class="inline-block bg-emerald-100 text-emerald-700 px-4 py-1 rounded-full text-xs font-extrabold uppercase mb-2">Lencana Diperolehi</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ice-900">${m.badge}</h2>
+            <p class="text-ice-700 font-semibold mt-1">Anda telah menamatkan ${m.title}!</p>
+
+            <div class="grid grid-cols-2 gap-3 my-6">
+              <div class="bg-white/85 p-4 rounded-2xl border border-ice-200">
+                <div class="text-xs font-bold text-ice-600">Markah Misi</div>
+                <div class="font-display text-2xl font-bold text-ice-900">${ms.c} / ${ms.t}</div>
+              </div>
+              <div class="bg-white/85 p-4 rounded-2xl border border-teal-200">
+                <div class="text-xs font-bold text-teal-600">Penguasaan</div>
+                <div class="font-display text-2xl font-bold text-teal-600">${pct}%</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+              ${state.wrongInMission.length > 0 ? `
+                <button onclick="startRetryWrong()" class="btn-game bg-amber-500 text-white font-display font-bold px-6 py-3 rounded-2xl shadow">
+                  🔁 Ulang ${state.wrongInMission.length} Soalan Salah
+                </button>` : ''}
+              ${allDone ? `
+                <button onclick="saveAndOpenCert()" class="btn-game bg-gradient-to-r from-amber-400 to-orange-500 text-white font-display font-bold px-7 py-3 rounded-2xl shadow-lg">
+                  🎓 Ambil Sijil Digital
+                </button>` : `
+                <button onclick="goToScreen('map')" class="btn-game bg-gradient-to-r from-sky-500 to-teal-500 text-white font-display font-bold px-7 py-3 rounded-2xl shadow-lg">
+                  🗺️ Teruskan ke Misi Seterusnya
+                </button>`}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    window.saveAndOpenCert = function () {
+      saveRecord();
+      goToScreen('certificate');
+    };
+
+    /* =====================================================================
+       11. DIGITAL CERTIFICATE
+    ===================================================================== */
+    function renderCertificate(el) {
+      const pct = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 100;
+      const today = new Date().toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+      el.innerHTML = `
+        <div class="animate-pop max-w-3xl mx-auto w-full space-y-5">
+          <div id="certificate-print-area" class="bg-white rounded-[2rem] p-8 sm:p-12 border-[10px] border-double border-sky-600 shadow-2xl text-center relative overflow-hidden">
+            <div class="text-5xl mb-2">🎓</div>
+            <div class="text-xs font-extrabold uppercase tracking-[0.25em] text-sky-600">Sijil Pengiktirafan Digital</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ice-900 mt-1">MISI MERENTASI ZAMAN AIR BATU</h2>
+            <p class="text-sm font-bold text-slate-500 mt-1">Sejarah Tahun 4 • KSSR Semakan</p>
+
+            <p class="mt-6 text-slate-600 font-semibold">Dengan ini diperakui bahawa</p>
+            <div class="font-display text-2xl sm:text-4xl font-bold text-violet-700 my-2 border-b-2 border-sky-200 inline-block px-8 pb-1">${state.name}</div>
+            <div class="text-base font-bold text-ice-800">Kelas: ${state.className}</div>
+
+            <p class="mt-4 text-slate-600 font-semibold max-w-xl mx-auto">
+              telah berjaya menamatkan kesemua 5 misi pengembaraan Zaman Air Batu pada tahap
+              <span class="font-bold text-sky-700">${getLevelLabel(state.level)}</span>.
+            </p>
+
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
+              <div class="bg-sky-50 p-3 rounded-2xl border border-sky-200">
+                <div class="text-xs font-bold text-sky-600">Skor</div>
+                <div class="font-display text-xl font-bold text-ice-900">${state.score}</div>
+              </div>
+              <div class="bg-teal-50 p-3 rounded-2xl border border-teal-200">
+                <div class="text-xs font-bold text-teal-600">Pencapaian</div>
+                <div class="font-display text-xl font-bold text-teal-700">${pct}%</div>
+              </div>
+              <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200">
+                <div class="text-xs font-bold text-amber-600">Bintang</div>
+                <div class="font-display text-xl font-bold text-amber-600">⭐ ${state.stars}</div>
+              </div>
+            </div>
+
+            <div class="text-xs font-bold text-slate-500 mt-6">Tarikh: ${today}</div>
+            <div class="text-xs font-extrabold text-ice-900 mt-2">Dibangunkan oleh Cikgu Jeeva | SK Kompleks Sultan Abu Bakar</div>
+          </div>
+
+          <div class="no-print flex flex-wrap justify-center gap-3">
+            <button onclick="window.print()" class="btn-game bg-ice-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow">🖨️ Cetak Sijil</button>
+            <button onclick="downloadCertificatePNG()" class="btn-game bg-teal-500 text-white font-display font-bold px-6 py-3 rounded-2xl shadow">⬇️ Muat Turun PNG</button>
+            <button onclick="goToScreen('map')" class="btn-game bg-white text-ice-900 border border-ice-200 font-display font-bold px-6 py-3 rounded-2xl">🗺️ Kembali ke Peta</button>
+          </div>
+        </div>`;
+    }
+
+    window.downloadCertificatePNG = function () {
+      const c = document.createElement('canvas');
+      c.width = 1000; c.height = 650;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f0f9ff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 14; ctx.strokeRect(26, 26, c.width - 52, c.height - 52);
+      ctx.strokeStyle = '#14b8a6'; ctx.lineWidth = 4; ctx.strokeRect(42, 42, c.width - 84, c.height - 84);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0284c7'; ctx.font = 'bold 22px Nunito, sans-serif';
+      ctx.fillText('SIJIL PENGIKTIRAFAN DIGITAL', 500, 120);
+      ctx.fillStyle = '#0c4a6e'; ctx.font = 'bold 42px Fredoka, sans-serif';
+      ctx.fillText('MISI MERENTASI ZAMAN AIR BATU', 500, 175);
+      ctx.fillStyle = '#475569'; ctx.font = 'bold 20px Nunito, sans-serif';
+      ctx.fillText('Sejarah Tahun 4 • KSSR Semakan', 500, 210);
+
+      ctx.fillText('Dengan ini diperakui bahawa', 500, 275);
+      ctx.fillStyle = '#6d28d9'; ctx.font = 'bold 46px Fredoka, sans-serif';
+      ctx.fillText(state.name, 500, 335);
+      ctx.fillStyle = '#0c4a6e'; ctx.font = 'bold 24px Nunito, sans-serif';
+      ctx.fillText(`Kelas: ${state.className}  |  Tahap: ${getLevelLabel(state.level)}`, 500, 380);
+
+      const pct = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 100;
+      ctx.fillStyle = '#0f766e'; ctx.font = 'bold 26px Fredoka, sans-serif';
+      ctx.fillText(`Skor: ${state.score}   •   Pencapaian: ${pct}%   •   Bintang: ${state.stars}`, 500, 445);
+
+      const today = new Date().toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 18px Nunito, sans-serif';
+      ctx.fillText(`Tarikh: ${today}`, 500, 520);
+      ctx.fillStyle = '#0c4a6e'; ctx.font = 'bold 18px Nunito, sans-serif';
+      ctx.fillText('Dibangunkan oleh Cikgu Jeeva | SK Kompleks Sultan Abu Bakar', 500, 575);
+
+      const link = document.createElement('a');
+      link.download = `Sijil_Zaman_Air_Batu_${state.name.replace(/\s+/g, '_')}.png`;
+      link.href = c.toDataURL('image/png');
+      link.click();
+    };
+
+    /* =====================================================================
+       12. TEACHER ANALYTICS DASHBOARD
+    ===================================================================== */
+    function renderTeacherDashboard(el) {
+      if (!teacherUnlocked) {
+        goToScreen('welcome');
+        openTeacherAuthModal('auto');
+        return;
+      }
+      const records = getRecords();
+      if (records.length === 0) {
+        el.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto w-full text-center">
+            <div class="glass rounded-[2rem] p-8 sm:p-10">
+              <div class="text-6xl mb-3">📊</div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-ice-900">Dashboard Analisis Guru</h2>
+              <p class="mt-3 text-ice-700 font-semibold leading-relaxed">
+                Belum ada rekod murid lagi pada peranti ini.<br>
+                Sila minta murid bermain <b>Misi Merentasi Zaman Air Batu</b> sehingga selesai kesemua 5 misi untuk menjana data analisis sebenar.
+              </p>
+              <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <button onclick="openTeacherAuthModal('change')" class="btn-game bg-violet-500 text-white font-display font-bold px-5 py-3 rounded-2xl shadow">🔑 Tukar Kata Laluan</button>
+                <button onclick="lockTeacherDashboard()" class="btn-game bg-ice-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow">🔒 Kunci &amp; Keluar</button>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const mTotals = [0, 0, 0, 0, 0];
+      const mCorrects = [0, 0, 0, 0, 0];
+      records.forEach(r => {
+        for (let i = 1; i <= 5; i++) {
+          if (r.missionScores && r.missionScores[i]) {
+            mCorrects[i - 1] += r.missionScores[i].c;
+            mTotals[i - 1] += r.missionScores[i].t;
+          }
+        }
+      });
+      const mAvgs = mTotals.map((t, idx) => t > 0 ? Math.round((mCorrects[idx] / t) * 100) : 0);
+      const lowTopics = MISSIONS.filter((_, idx) => mAvgs[idx] < 60);
+
+      el.innerHTML = `
+        <div class="animate-pop space-y-6">
+          <div class="glass rounded-[2rem] p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ice-900">📊 Dashboard Analisis Guru</h2>
+                <p class="text-xs sm:text-sm font-bold text-ice-700">Jumlah Rekod Tersimpan: ${records.length} murid (Data Sebenar Peranti)</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportCSV()" class="btn-game bg-teal-500 text-white font-bold px-4 py-2 rounded-xl text-sm shadow">⬇️ Eksport CSV</button>
+                <button onclick="openTeacherAuthModal('change')" class="btn-game bg-violet-500 text-white font-bold px-4 py-2 rounded-xl text-sm shadow">🔑 Tukar Kata Laluan</button>
+                <button onclick="confirmClearRecords()" class="btn-game bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-sm shadow">🗑️ Padam Rekod</button>
+                <button onclick="lockTeacherDashboard()" class="btn-game bg-ice-600 text-white font-bold px-4 py-2 rounded-xl text-sm shadow">🔒 Kunci &amp; Keluar</button>
+              </div>
+            </div>
+
+            <div class="bg-white/90 p-5 rounded-2xl border border-ice-200 mb-6">
+              <h3 class="font-display font-bold text-ice-900 mb-4">Purata Penguasaan Mengikut Misi (%)</h3>
+              <div class="space-y-3">
+                ${MISSIONS.map((m, i) => `
+                  <div>
+                    <div class="flex justify-between text-xs font-bold text-ice-800 mb-1">
+                      <span>${m.icon} ${m.title}</span>
+                      <span>${mAvgs[i]}%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-ice-100 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-500 ${mAvgs[i] >= 60 ? 'bg-gradient-to-r from-sky-500 to-teal-400' : 'bg-rose-400'}" style="width:${mAvgs[i]}%"></div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+              <div class="bg-rose-50 border border-rose-200 p-4 rounded-2xl">
+                <h4 class="font-display font-bold text-rose-800 mb-1">⚠️ Topik Perlu Intervensi (&lt;60%)</h4>
+                ${lowTopics.length > 0
+                  ? `<ul class="text-sm font-bold text-rose-700 list-disc ml-5">${lowTopics.map(t => `<li>${t.title}</li>`).join('')}</ul>`
+                  : `<p class="text-sm font-bold text-emerald-700">Tiada topik di bawah 60%. Penguasaan keseluruhan sangat baik!</p>`}
+              </div>
+              <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-2xl">
+                <h4 class="font-display font-bold text-indigo-900 mb-1">💡 Cadangan Pemulihan &amp; Pengayaan</h4>
+                <p class="text-xs sm:text-sm font-semibold text-indigo-800">
+                  <b>Pemulihan:</b> Ulang semula nota infografik dan simulasi pencairan ais bagi murid markah rendah.<br>
+                  <b>Pengayaan:</b> Galakkan murid cemerlang mencuba tahap <i>Penjelajah Pakar</i> dan membina peta minda Pentas Sunda.
+                </p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white/95 rounded-2xl border border-ice-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-ice-100 text-ice-900 font-display">
+                  <tr>
+                    <th class="p-3">Nama Murid</th>
+                    <th class="p-3">Kelas</th>
+                    <th class="p-3">Tahap</th>
+                    <th class="p-3">Soalan</th>
+                    <th class="p-3">Betul/Salah</th>
+                    <th class="p-3">Peratus</th>
+                    <th class="p-3">Tempoh</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ice-100 font-semibold">
+                  ${records.map(r => {
+                    const mins = Math.floor(r.durationSec / 60);
+                    const secs = String(r.durationSec % 60).padStart(2, '0');
+                    return `
+                      <tr class="hover:bg-sky-50/70">
+                        <td class="p-3 font-bold text-ice-900">${r.name}</td>
+                        <td class="p-3">${r.className}</td>
+                        <td class="p-3">${r.level}</td>
+                        <td class="p-3">${r.totalAnswered}</td>
+                        <td class="p-3"><span class="text-emerald-600">${r.correct}</span> / <span class="text-rose-500">${r.wrong}</span></td>
+                        <td class="p-3 font-extrabold ${r.percent >= 60 ? 'text-teal-600' : 'text-rose-600'}">${r.percent}%</td>
+                        <td class="p-3">${mins}:${secs}</td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    window.exportCSV = function () {
+      const records = getRecords();
+      if (records.length === 0) return;
+      const header = ['Tarikh', 'Nama', 'Kelas', 'Tahap', 'Jumlah Soalan', 'Betul', 'Salah', 'Peratus (%)', 'Tempoh (saat)'];
+      const rows = records.map(r => [r.date, `"${r.name}"`, `"${r.className}"`, `"${r.level}"`, r.totalAnswered, r.correct, r.wrong, r.percent, r.durationSec]);
+      const csv = [header.join(','), ...rows.map(x => x.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekod_Misi_Zaman_Air_Batu.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    window.confirmClearRecords = function () {
+      showModal('🗑️', 'Padam Semua Rekod?', 'Tindakan ini akan memadam semua rekod murid yang tersimpan pada pelayar ini. Anda pasti?', [
+        { label: 'Batal', cls: 'bg-slate-200 text-slate-700' },
+        { label: 'Ya, Padam', cls: 'bg-rose-500 text-white', onClick: () => { localStorage.removeItem(STORAGE_KEY); render(); } }
+      ]);
+    };
+
+    /* =====================================================================
+       13. INIT
+    ===================================================================== */
+    window.onload = function () {
+      initSnow();
+      render();
+    };
+  </script>
+</body>
+</html>
